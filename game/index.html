@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="A point-and-click story: one keeper, one cat who stole the key, and a mail ship in the dark. Light the lamp before she reaches the reef.">
+<title>The Keeper's Last Light — a point-and-click story</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<main id="stage" aria-label="The Keeper's Last Light, a point and click adventure">
+  <header id="masthead">
+    <div id="title-block">
+      <h1>The Keeper's Last Light</h1>
+      <p id="subtitle">One keeper, one cat, one ship in the dark.</p>
+    </div>
+    <div id="objective" role="status">
+      <span id="objective-label">Tonight</span>
+      <span id="objective-text">Light the lamp before the mail ship reaches the reef.</span>
+    </div>
+    <button id="sound-toggle" type="button" aria-pressed="true" title="Toggle sound (M)">♪ Sound</button>
+  </header>
+
+  <section id="scene-wrap">
+    <canvas id="scene" width="1280" height="512" aria-label="Painted adventure scene. Click a labelled hotspot, or click the ground to walk."></canvas>
+    <div id="cursor-label" aria-hidden="true"></div>
+    <div id="scene-name" aria-hidden="true">Lantern Cove — dusk</div>
+  </section>
+
+  <section id="dialogue" aria-live="polite">
+    <div id="speaker">ELIAS, THE KEEPER</div>
+    <p id="dialogue-text">The lamp is cold, the tide is turning, and Miso is pretending she does not know where my key went.</p>
+    <div id="choices" hidden></div>
+  </section>
+
+  <section id="controls">
+    <nav id="verbs" aria-label="Verbs">
+      <button type="button" class="verb" data-verb="look" title="Look (1)"><span class="verb-key">1</span>👁 Look</button>
+      <button type="button" class="verb active" data-verb="use" title="Use (2)"><span class="verb-key">2</span>✋ Use</button>
+      <button type="button" class="verb" data-verb="talk" title="Talk (3)"><span class="verb-key">3</span>💬 Talk</button>
+      <button type="button" id="hint" title="Hint (H)"><span class="verb-key">H</span>✦ Hint</button>
+    </nav>
+    <div id="inventory-wrap">
+      <span id="inventory-label">Inventory</span>
+      <div id="inventory" role="list" aria-label="Inventory"></div>
+    </div>
+  </section>
+
+  <footer id="help-line">
+    Click ground to walk · click a glowing label to act · pick an inventory item, then click where to use it ·
+    keys <b>1/2/3</b> verbs, <b>A/D</b> walk, <b>Tab</b> next hotspot, <b>Enter</b> act, <b>H</b> hint, <b>M</b> sound
+  </footer>
+</main>
+<noscript><p style="text-align:center;font-family:Verdana,sans-serif">Lantern Cove needs JavaScript to light its lamp.</p></noscript>
+<script type="module" src="src/main.js"></script>
+</body>
+</html>
